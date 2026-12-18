@@ -1,0 +1,45 @@
+body {
+  background: #fff;
+  color: #222;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+}
+
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; }
+h2 { font-size: 1.3rem; border-bottom: 1px solid #ccc; padding-bottom: 4px; margin-bottom: 12px; }
+
+.site-header { background: #23395b; color: #fff; padding: 20px 0; }
+.site-header p { color: #d6deea; }
+
+a { color: #23395b; }
+.btn, .form-control, .form-select { border-radius: 3px; }
+.btn-primary { background: #23395b; border-color: #23395b; }
+.btn-primary:hover { background: #162540; border-color: #162540; }
+.btn-success { background: #2f6b3f; border-color: #2f6b3f; }
+
+.poster { object-fit: cover; background: #ddd; }
+
+.result-card { border: 1px solid #bbb; padding: 8px; height: 100%; background: #fafafa; }
+.result-card:hover { background: #f0f0f0; }
+.result-card.active { border: 2px solid #23395b; padding: 7px; background: #fff; }
+.result-card .poster { width: 56px; height: 79px; }
+.result-btn { text-align: left; width: 100%; background: none; border: 0; padding: 0; display: flex; gap: 10px; color: inherit; }
+
+button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible {
+  outline: 3px solid #e0a100;
+  outline-offset: 2px;
+}
+
+#detail-body { padding: 16px; border: 1px solid #bbb; }
+#watchlist { border: 1px solid #bbb; }
+#watchlist:empty { display: none; }
+canvas { width: 100%; height: auto; max-width: 600px; border: 1px solid #ddd; }
+#episode-list { max-height: 220px; overflow-y: auto; }
+.progress { height: 10px; border-radius: 0; }
+
+.status-box { padding: 8px 12px; border-left: 4px solid #23395b; background: #eef1f6; }
+.status-box.error { border-left-color: #a32020; background: #f8eaea; }
+
+@media (max-width: 575px) {
+  .poster { width: 80px; height: 113px; }
+}

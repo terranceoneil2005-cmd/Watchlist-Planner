@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weekly Watch Planner</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="visually-hidden-focusable" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <h1 class="h3 mb-1">Weekly Watch Planner</h1>
+      <p class="mb-0">Pick shows, choose a season, and see whether they fit into the hours you have this week.</p>
+    </div>
+  </header>
+
+  <main id="main" class="container my-4">
+    <section aria-labelledby="search-title" class="mb-4">
+      <h2 id="search-title" class="h5">Find a show</h2>
+      <form id="search-form" class="row g-2" role="search">
+        <div class="col-12 col-md">
+          <label for="search-input" class="form-label visually-hidden">Show title</label>
+          <input id="search-input" class="form-control" type="search" placeholder="Search by show title, e.g. Severance" autocomplete="off" required>
+        </div>
+        <div class="col-12 col-md-auto">
+          <button class="btn btn-primary w-100" type="submit">Search</button>
+        </div>
+      </form>
+      <div id="search-status" class="mt-3" role="status" aria-live="polite"></div>
+      <ul id="results" class="list-unstyled row g-3 mt-1"></ul>
+    </section>
+
+    <div class="row g-4">
+      <section id="detail" class="col-lg-7" aria-labelledby="detail-title" hidden>
+        <h2 id="detail-title" class="h5">Show details</h2>
+        <div id="detail-status" role="status" aria-live="polite"></div>
+        <div id="detail-body" hidden>
+          <div class="d-flex gap-3 mb-3">
+            <img id="detail-img" class="poster" alt="" width="105" height="148">
+            <div>
+              <h3 id="detail-name" class="h5 mb-1"></h3>
+              <p id="detail-meta" class="text-muted small mb-2"></p>
+              <p id="detail-summary" class="small mb-0"></p>
+            </div>
+          </div>
+
+          <div class="row g-2 align-items-end mb-3">
+            <div class="col-8 col-sm-6">
+              <label for="season-select" class="form-label mb-1">Season to plan</label>
+              <select id="season-select" class="form-select"></select>
+            </div>
+            <div class="col-4 col-sm-6">
+              <button id="add-btn" class="btn btn-success w-100" type="button">Add to week</button>
+            </div>
+          </div>
+
+          <p id="season-summary" class="fw-semibold" aria-live="polite"></p>
+
+          <figure class="mb-3">
+            <canvas id="chart" width="600" height="200" role="img" aria-labelledby="chart-caption"></canvas>
+            <figcaption id="chart-caption" class="small text-muted">Each block is one episode and its width matches the runtime, so a longer row means more time. One row per season; the selected season is dark.</figcaption>
+          </figure>
+
+          <table class="table table-sm" id="season-table">
+            <caption>Text version of the chart: episodes and runtime by season</caption>
+            <thead><tr><th scope="col">Season</th><th scope="col">Episodes</th><th scope="col">Runtime</th></tr></thead>
+            <tbody></tbody>
+          </table>
+
+          <h4 class="h6">Episodes in this season</h4>
+          <ol id="episode-list" class="small"></ol>
+        </div>
+      </section>
+
+      <section class="col-lg-5" aria-labelledby="week-title">
+        <h2 id="week-title" class="h5">My week</h2>
+        <div class="mb-3">
+          <label for="budget" class="form-label">Hours I can watch this week</label>
+          <input id="budget" class="form-control" type="number" min="1" max="100" step="0.5" value="10">
+        </div>
+        <p id="week-summary" class="fw-semibold" aria-live="polite"></p>
+        <div class="progress mb-3" aria-hidden="true"><div id="week-bar" class="progress-bar" style="width:0"></div></div>
+        <ul id="watchlist" class="list-group"></ul>
+        <p id="watchlist-empty" class="text-muted">Nothing planned yet. Search for a show and add a season.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="container pb-4 small text-muted">
+    Show data provided by <a href="https://www.tvmaze.com/api" target="_blank" rel="noopener">TVmaze</a>.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
